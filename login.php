@@ -19,7 +19,7 @@ if (!empty($_POST['mail']) && !empty($_POST['password'])) {
             header('Location: home.php');
         }
         else{
-            $error = "Ongeldig email of wachtwoord!";
+            $error = "Ongeldige inloggegevens";
         }
 
         $connection = null;
@@ -54,6 +54,7 @@ if (!empty($_POST['mail']) && !empty($_POST['password'])) {
 <main>
     <article style="text-align: center; width: 60%; margin: auto; background-color: var(--teal15);">
         <form method="post">
+            <?php if(!isset($error)):?>
             <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
                 <input type="email" name="mail">
                 <label for="mail">email:</label>
@@ -62,6 +63,16 @@ if (!empty($_POST['mail']) && !empty($_POST['password'])) {
                 <input type="password" name="password">
                 <label for="password">wachtwoord</label>
             </div>
+            <?php else: ?>
+                <div class="field label border round teal40 invalid" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                    <input type="email" name="mail">
+                    <label for="mail">email:</label>
+                </div>
+            <div class="field label border round teal40 invalid" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                <input type="password" name="password">
+                <label for="password">wachtwoord</label>
+            </div>
+            <?php endif?>
             <button type="submit" class="teal40 ripple">Login</button>
         </form>
         <p>Heb je nog geen account <a href="register.php" style="color: blue; text-decoration: underline;">Sign Up</a></p>

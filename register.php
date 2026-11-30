@@ -37,31 +37,38 @@ if (!empty($_POST['mail']) && !empty($_POST['password'] && !empty($_POST['firstn
 </head>
 
 <body>
-<button type="button" class="teal69 ripple" onclick="darkmode()">
-    <i id="darkswitch">Nightlight</i>
-    <span class="tooltip bottom">Darkmode</span>
-</button>
-<main style="margin-top: 0;">
-    <form method="post">
-        <label>
-            Voornaam:
-            <input type="text" name="firstname" required>
-        </label><br>
-        <label>
-            Achternaam:
-            <input type="text" name="lastname">
-        </label><br>
-        <label>
-            email:
-            <input type="email" name="mail" required>
-        </label><br>
-        <label>
-            wachtwoord:
-            <input type="password" name="password" required>
-        </label>
-        <button type="submit">Sign Up</button>
-    </form>
-    <p>Heb je al een account? <a href="login.php" style="color: blue; text-decoration: underline;">Login</a></p>
+<nav class="teal69">
+    <div class="navbar">
+        <button type="button" class="teal69 ripple" onclick="darkmode()">
+            <i id="darkswitch">Nightlight</i>
+            <span class="tooltip bottom">Darkmode</span>
+        </button>
+    </div>
+</nav>
+<main>
+    <article style="text-align: center; width: 60%; margin: auto; background-color: var(--teal15);">
+        <form method="post">
+            <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                <input type="text" name="firstname" required>
+                <label for="mail">Voornaam:</label>
+            </div>
+            <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                <input type="text" name="lastname">
+                <label for="mail">Achternaam:</label>
+            </div>
+            <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                <input type="email" name="mail" required>
+                <label for="mail">email:</label>
+            </div>
+            <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                <input type="password" name="password" required>
+                <label for="mail">wachtwoord:</label>
+            </div>
+
+            <button type="submit" class="teal40 ripple">Sign Up</button>
+        </form>
+        <p>Heb je al een account? <a href="login.php" style="color: blue; text-decoration: underline;">Login</a></p>
+    </article>
 </main>
 <footer class="teal15">
     <p>&copy; De website is eigendom van GTI Beveren<br><strong>Nathan Smeets en Lander Meersman 6ADB</strong><br>Schooljaar 2026 - 2027</p>
