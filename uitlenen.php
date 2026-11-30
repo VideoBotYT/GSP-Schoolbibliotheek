@@ -32,6 +32,10 @@ session_start();
                 <i id="darkswitch">Nightlight</i>
                 <span class="tooltip bottom">Darkmode</span>
             </button>
+            <a class="button teal69 ripple" href="logout.php">
+                <i>logout</i>
+                <span class="tooltip bottom">Uitloggen</span>
+            </a>
         </div>
     </nav>
 
