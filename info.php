@@ -24,7 +24,7 @@ session_start();
         </div>
         <div class="navbar">
             <a href="home.php">Home</a>
-            <a href="info.html">Info</a>
+            <a href="info.php">Info</a>
             <a href="catalogus.php">Catalogus</a>
             <a href="leden.php">Leden</a>
             <a href="uitlenen.php">Uitlenen</a>

@@ -59,3 +59,7 @@
     margin: 0;
     padding: 0;
 }
+
+.field:focus-visible{
+    background-color: white !important;
+}

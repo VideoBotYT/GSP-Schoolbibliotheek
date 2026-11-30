@@ -13,6 +13,10 @@ if (!empty($_POST['mail']) && !empty($_POST['password'] && !empty($_POST['firstn
                     values(:voornaam, :achternaam, :email, :wachtwoord, 1)";
         $statement = $connection->prepare($query);
         $statement->execute(['email' => $inputMail, 'wachtwoord' => $inputPassword, 'voornaam' => $inputFirstname, 'achternaam' => $inputLastname]);
+
+        $_SESSION['name'] = $inputFirstname . " " . $inputLastname;
+
+        header('Location: home.php');
     }catch (PDOException $e){
         echo $e->getMessage();
     }

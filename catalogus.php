@@ -25,7 +25,7 @@ session_start();
         <div class="navbar">
             <a href="home.php">Home</a>
             <a href="info.php">Info</a>
-            <a href="catalogus.html">Catalogus</a>
+            <a href="catalogus.php">Catalogus</a>
             <a href="leden.php">Leden</a>
             <a href="uitlenen.php">Uitlenen</a>
             <button type="button" class="teal69 ripple" onclick="darkmode()">

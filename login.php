@@ -7,17 +7,22 @@ if (!empty($_POST['mail']) && !empty($_POST['password'])) {
     require_once "api/connection.php";
 
     try {
-        $query = "SELECT voornaam, email, wachtwoord FROM accounts WHERE email = :mail AND wachtwoord = :password";
+        $query = "SELECT voornaam, achternaam, wachtwoord FROM accounts WHERE email = :mail";
         $statement = $connection->prepare($query);
-        $statement->execute(['mail' => $inputMail, 'password' => $inputPassword]);
+        $statement->execute(['mail' => $inputMail]);
         $account = $statement->fetch();
 
-        $_SESSION['name'] = $account['voornaam'];
-        //echo $_SESSION['name'];
+        if ($account && $inputPassword == $account['wachtwoord']) {
+            $_SESSION['name'] = $account['voornaam'] . " " . $account['achternaam'];
+            //echo $_SESSION['name'];
+
+            header('Location: home.php');
+        }
+        else{
+            $error = "Ongeldig email of wachtwoord!";
+        }
 
         $connection = null;
-
-        header('Location: home.php');
     } catch (PDOException $e) {
         print "<p>Ongeldige mail of wachtwoord!</p> " . $e->getMessage();
     }
@@ -38,23 +43,32 @@ if (!empty($_POST['mail']) && !empty($_POST['password'])) {
 </head>
 
 <body>
-<button type="button" class="teal69 ripple" onclick="darkmode()">
-    <i id="darkswitch">Nightlight</i>
-    <span class="tooltip bottom">Darkmode</span>
-</button>
-<main style="margin-top: 0;">
-    <form method="post">
-        <label>
-            email:
-            <input type="email" name="mail">
-        </label><br>
-        <label>
-            wachtwoord:
-            <input type="password" name="password">
-        </label>
-        <button type="submit">Login</button>
-    </form>
-    <p>Heb je nog geen account <a href="register.php" style="color: blue; text-decoration: underline;">Sign Up</a></p>
+<nav class="teal69">
+    <div class="navbar">
+        <button type="button" class="teal69 ripple" onclick="darkmode()">
+            <i id="darkswitch">Nightlight</i>
+            <span class="tooltip bottom">Darkmode</span>
+        </button>
+    </div>
+</nav>
+<main>
+    <article style="text-align: center; width: 60%; margin: auto; background-color: var(--teal15);">
+        <form method="post">
+            <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                <input type="email" name="mail">
+                <label for="mail">email:</label>
+            </div>
+            <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                <input type="password" name="password">
+                <label for="password">wachtwoord</label>
+            </div>
+            <button type="submit" class="teal40 ripple">Login</button>
+        </form>
+        <p>Heb je nog geen account <a href="register.php" style="color: blue; text-decoration: underline;">Sign Up</a></p>
+        <?php if(isset($error)):?>
+            <p style="color: red;"><?= $error?></p>
+        <?php endif;?>
+    </article>
 </main>
 <footer class="teal15">
     <p>&copy; De website is eigendom van GTI Beveren<br><strong>Nathan Smeets en Lander Meersman 6ADB</strong><br>Schooljaar

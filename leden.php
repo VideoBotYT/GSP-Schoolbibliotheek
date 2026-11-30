@@ -1,5 +1,15 @@
 <?php
 session_start();
+
+require_once 'api/connection.php';
+$query = "SELECT voornaam, achternaam, email, rollen.RolNaam FROM accounts 
+                            inner join schoolbib.rollen on accounts.Rollen_RolID = rollen.RolID 
+                            order by AccountID";
+$statement = $connection->prepare($query);
+$statement->execute();
+$accounts = $statement->fetchAll();
+
+$connection = null;
 ?>
 
 <!DOCTYPE html>
@@ -26,7 +36,7 @@ session_start();
             <a href="home.php">Home</a>
             <a href="info.php">Info</a>
             <a href="catalogus.php">Catalogus</a>
-            <a href="leden.html">Leden</a>
+            <a href="leden.php">Leden</a>
             <a href="uitlenen.php">Uitlenen</a>
             <button type="button" class="teal69 ripple" onclick="darkmode()">
                 <i id="darkswitch">Nightlight</i>
@@ -44,20 +54,31 @@ session_start();
                 <th>rol</th>
             </thead>
             <tbody>
+            <?php foreach ($accounts as $account):?>
                 <tr>
-                    <td>Jos Vermeulen</td>
-                    <td>jos@job.application</td>
+                    <td><?= $account['voornaam'] . " " . $account['achternaam']?></td>
+                    <td><?= $account['email']?></td>
                     <td>
                         <div class="field suffix border">
                             <select>
-                                <option>student</option>
-                                <option>leerkracht</option>
-                                <option>beheerder</option>
+                                <option value="student"
+                                    <?php if(strtolower($account['RolNaam']) == "student"): ?>
+                                        selected
+                                    <?php endif?>>student</option>
+                                <option value="leerkracht"
+                                    <?php if(strtolower($account['RolNaam']) == "leerkracht"): ?>
+                                        selected
+                                    <?php endif?>>leerkracht</option>
+                                <option value="admin"
+                                    <?php if(strtolower($account['RolNaam']) == "admin"): ?>
+                                        selected
+                                    <?php endif?>>beheerder</option>
                             </select>
                             <i>Arrow_Drop_Down</i>
                         </div>
                     </td>
                 </tr>
+            <?php endforeach; ?>
             </tbody>
         </table>
     </main>
