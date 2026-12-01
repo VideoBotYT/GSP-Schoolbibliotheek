@@ -1,5 +1,17 @@
 <?php
 session_start();
+
+require_once "api/connection.php";
+
+try {
+    $query = "select * from boeken";
+    $statement = $connection->prepare($query);
+    $statement->execute();
+    $boeken = $statement->fetchAll();
+}
+catch (PDOException $e) {
+    print "Er is een fout opgetreden!: " . $e->getMessage();
+}
 ?>
 
 <!DOCTYPE html>
@@ -71,7 +83,16 @@ session_start();
             </form>
         </div>
         <div class="boeken scroll">
-            <div class="BoekMetInfo">
+            <?php foreach($boeken as $boek):?>
+                <div class="BoekMetInfo">
+                    <img src="images/boeken/boek uno.jpg">
+                    <h3 class="bold"><?= $boek["titel"]?></h3>
+                    <h4>Humor</h4>
+                    <button class="button MeerInfo teal40">Meer info</button>
+                    <p class="beschikbaarheid"><?= rand(1, 5)?> beschikbaar</p>
+                </div>
+            <?php endforeach;?>
+            <!--<div class="BoekMetInfo">
                 <img src="images/boeken/boek uno.jpg">
                 <h3 class="bold">Suske en Wiske: De mysterieuze cirkel</h3>
                 <h4>Humor</h4>
@@ -98,7 +119,7 @@ session_start();
                 <h4>Science-Fiction</h4>
                 <button class="button MeerInfo teal40">Meer info</button>
                 <p class="beschikbaarheid">Uitgeleend</p>
-            </div>
+            </div>-->
         </div>
     </main>
 

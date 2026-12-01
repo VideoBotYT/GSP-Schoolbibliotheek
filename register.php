@@ -1,12 +1,12 @@
 <?php
-require_once "api/connection.php";
-
 session_start();
 if (!empty($_POST['mail']) && !empty($_POST['password'] && !empty($_POST['firstname']))) {
     $inputMail = $_POST['mail'];
     $inputFirstname = $_POST['firstname'];
     $inputLastname = $_POST['lastname'];
     $inputPassword = $_POST['password'];
+
+    require_once "api/connection.php";
 
     try{
         $query = "select count(email) from accounts where email = :mail";
