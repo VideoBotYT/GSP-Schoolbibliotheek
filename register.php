@@ -8,17 +8,27 @@ if (!empty($_POST['mail']) && !empty($_POST['password'] && !empty($_POST['firstn
     $inputLastname = $_POST['lastname'];
     $inputPassword = $_POST['password'];
 
-    try {
-        $query = "insert into schoolbib.accounts (voornaam, achternaam, email, wachtwoord, Rollen_RolID)
-                    values(:voornaam, :achternaam, :email, :wachtwoord, 1)";
+    try{
+        $query = "select count(email) from accounts where email = :mail";
         $statement = $connection->prepare($query);
-        $statement->execute(['email' => $inputMail, 'wachtwoord' => $inputPassword, 'voornaam' => $inputFirstname, 'achternaam' => $inputLastname]);
+        $statement->execute(['mail' => $inputMail]);
+        $result = $statement->fetchColumn();
 
-        $_SESSION['name'] = $inputFirstname . " " . $inputLastname;
+        if (!($result > 0)) {
+            $query = "insert into schoolbib.accounts (voornaam, achternaam, email, wachtwoord, Rollen_RolID)
+                    values(:voornaam, :achternaam, :email, :wachtwoord, 1)";
+            $statement = $connection->prepare($query);
+            $statement->execute(['email' => $inputMail, 'wachtwoord' => $inputPassword, 'voornaam' => $inputFirstname, 'achternaam' => $inputLastname]);
 
-        header('Location: home.php');
+            $_SESSION['name'] = $inputFirstname . " " . $inputLastname;
+
+            header('Location: home.php');
+        }
+        else{
+            $error = "Deze email bestaat al!";
+        }
     }catch (PDOException $e){
-        echo $e->getMessage();
+        print "<p>Er is een fout opgetreden!: </p> " . $e->getMessage();
     }
 }
 ?>
@@ -48,24 +58,46 @@ if (!empty($_POST['mail']) && !empty($_POST['password'] && !empty($_POST['firstn
 <main>
     <article style="text-align: center; width: 60%; margin: auto; background-color: var(--teal15);">
         <form method="post">
-            <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
-                <input type="text" name="firstname" required>
-                <label for="mail">Voornaam:</label>
-            </div>
-            <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
-                <input type="text" name="lastname">
-                <label for="mail">Achternaam:</label>
-            </div>
-            <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
-                <input type="email" name="mail" required>
-                <label for="mail">email:</label>
-            </div>
-            <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
-                <input type="password" name="password" required>
-                <label for="mail">wachtwoord:</label>
-            </div>
+            <?php if (!isset($error)):?>
+                <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                    <input type="text" name="firstname" required>
+                    <label for="mail">Voornaam:</label>
+                </div>
+                <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                    <input type="text" name="lastname">
+                    <label for="mail">Achternaam:</label>
+                </div>
+                <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                    <input type="email" name="mail" required>
+                    <label for="mail">email:</label>
+                </div>
+                <div class="field label border round teal40" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                    <input type="password" name="password" required>
+                    <label for="mail">wachtwoord:</label>
+                </div>
+            <?php else:?>
+                <div class="field label border round teal40 invalid" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                    <input type="text" name="firstname" required>
+                    <label for="mail">Voornaam:</label>
+                </div>
+                <div class="field label border round teal40 invalid" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                    <input type="text" name="lastname">
+                    <label for="mail">Achternaam:</label>
+                </div>
+                <div class="field label border round teal40 invalid" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                    <input type="email" name="mail" required>
+                    <label for="mail">email:</label>
+                </div>
+                <div class="field label border round teal40 invalid" style="width: 40%; margin:auto; margin-bottom: 1rem;">
+                    <input type="password" name="password" required>
+                    <label for="mail">wachtwoord:</label>
+                </div>
+            <?php endif;?>
 
             <button type="submit" class="teal40 ripple">Sign Up</button>
+            <?php if(isset($error)):?>
+                <p style="color: red;"><?=$error?></p>
+            <?php endif;?>
         </form>
         <p>Heb je al een account? <a href="login.php" style="color: blue; text-decoration: underline;">Login</a></p>
     </article>

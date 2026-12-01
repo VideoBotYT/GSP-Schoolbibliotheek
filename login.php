@@ -24,7 +24,7 @@ if (!empty($_POST['mail']) && !empty($_POST['password'])) {
 
         $connection = null;
     } catch (PDOException $e) {
-        print "<p>Ongeldige mail of wachtwoord!</p> " . $e->getMessage();
+        print "<p>Er is een fout opgetreden!: </p> " . $e->getMessage();
     }
 }
 ?>
