@@ -4,7 +4,7 @@ session_start();
 require_once "api/connection.php";
 
 try {
-    $query = "select * from boeken";
+    $query = "select titel, isb_nummer from boeken";
     $statement = $connection->prepare($query);
     $statement->execute();
     $boeken = $statement->fetchAll();
