@@ -85,7 +85,7 @@ catch (PDOException $e) {
         <div class="boeken scroll">
             <?php foreach($boeken as $boek):?>
                 <div class="BoekMetInfo">
-                    <img src="images/boeken/boek uno.jpg">
+                    <img src="images/boeken/<?= $boek["isb_nummer"]?>.jpg">
                     <h3 class="bold"><?= $boek["titel"]?></h3>
                     <h4>Humor</h4>
                     <button class="button MeerInfo teal40">Meer info</button>
